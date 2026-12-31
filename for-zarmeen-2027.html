@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Zarmeen, 2027</title>
+<meta name="claude:search" content="An animated New Year 2027 letter. Tap the envelope to open it, watch the letter appear, then see fireworks. Night-sky background with a warm paper letter.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#11122d;--paper:#fff6ec;--ink:#33253f;--rose:#e8678a;--gold:#f6c667;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 110%,#53305a 0,transparent 58%),radial-gradient(ellipse at 15% 15%,#24275a 0,transparent 42%),var(--sky);color:var(--paper);font-family:Lora,Georgia,serif;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
+body::before{opacity:.55;background-image:radial-gradient(1px 1px at 12% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 78% 12%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 34% 72%,#fff 98%,transparent),radial-gradient(1px 1px at 91% 61%,#fff 98%,transparent),radial-gradient(1px 1px at 60% 39%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 8% 84%,#fff 98%,transparent);background-size:310px 270px;animation:twinkle 5s ease-in-out infinite alternate}
+body::after{background:linear-gradient(115deg,transparent 35%,#fff1 50%,transparent 65%);transform:translateX(-100%);animation:skyshine 12s ease-in-out infinite}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:24px 16px 48px}
+#start{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+h1{font:600 clamp(2.4rem,8vw,3.4rem)/1.05 Caveat,cursive;margin:0;text-shadow:0 0 28px #f6c66755;animation:arrive 1s both}
+#start>div{letter-spacing:.08em;font-size:.9rem;color:#fff9;animation:hint 2s ease-in-out infinite}
+#env{width:min(300px,80vw);aspect-ratio:3/2;border:0;border-radius:10px;cursor:pointer;position:relative;background:linear-gradient(145deg,#fff9f3,var(--paper));box-shadow:0 0 55px #f6c66755,0 22px 40px #0005;animation:float 3s ease-in-out infinite;transition:filter .3s,box-shadow .3s;isolation:isolate}
+#env:hover,#env:focus-visible{filter:brightness(1.06);box-shadow:0 0 75px #f6c66788,0 22px 40px #0005}
+#env:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+#env::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#f3dccb,#fff1e5);clip-path:polygon(0 0,100% 0,50% 58%);z-index:2;transform-origin:top;transition:transform .65s ease}
+#env::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#f8e9dc,#e8cdbb);clip-path:polygon(0 100%,50% 43%,100% 100%);z-index:1}
+#env span{position:absolute;z-index:3;left:50%;top:56%;translate:-50% -50%;font-size:2.4rem;filter:drop-shadow(0 3px 4px #b83b6244);transition:transform .5s,opacity .3s}
+#env.opening{animation:openEnvelope .65s ease forwards}
+#env.opening::before{transform:rotateX(180deg)}
+#env.opening span{transform:translateY(-20px) scale(1.3);opacity:0}
+@keyframes float{50%{transform:translateY(-10px) rotate(-1deg)}}
+@keyframes openEnvelope{to{transform:translateY(18px) scale(.92);opacity:0}}
+@keyframes twinkle{to{opacity:.95}}
+@keyframes skyshine{0%,55%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+@keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes hint{50%{opacity:.55}}
+article{display:none;width:100%;max-width:560px;background:linear-gradient(145deg,#fffaf4,var(--paper));color:var(--ink);border-radius:8px;padding:32px 24px;font-size:1.08rem;line-height:1.8;box-shadow:0 20px 60px #0007;animation:letterIn .8s cubic-bezier(.2,.8,.2,1) both}
+article p{opacity:0;transform:translateY(12px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.2,1)}
+article p.on{opacity:1;transform:none}
+@keyframes letterIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.big{font:600 1.7rem/1.35 Caveat,cursive;color:#b83b62}
+.sign{text-align:right;font:600 1.9rem/1.2 Caveat,cursive}
+@media(max-width:420px){article{padding:26px 20px;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}#env{animation:none}article p{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+<section id="start">
+<h1>Zarmeen, this is for you</h1>
+<button id="env" aria-label="Open the letter"><span>💗</span></button>
+<div>Tap the envelope</div>
+</section>
+<article id="letter">
+<p>Whew.....I don't want this to be a cliche wish or smth but you deserve so so much than...what I possible have to offer...so so much... words fell short to describe, you're like that element that no periodic element can describe....</p>
+<p class="big">That's the kinda person you are.......</p>
+<p>I have nothing but admiration FOR u and inspiration FROM you<br>You light up everything you soul and sole touches.... even my lifeeee's darkest hourrrrrrrr.</p>
+<p>My prayers for you this year n always is to bring you countless reasons to smile, beautiful memories to cherish, and strength for every difficult day.</p>
+<p>Whatever the past year has been, I hope the coming one treats you gently and gives you everything your heart has been silently wishing for. Wishing you a year full of happiness, good health, love and endless blessings for you and your mom.</p>
+<p class="big">I'll be there to make sure 2027 is good to you whenever you choose to come to me💗</p>
+<p>on that note, cheers on coffe da cup to the coming year. ☕☕</p>
+<p class="sign">Regards,<br>Sahib</p>
+</article>
+</main>
+<script>
+const c=document.getElementById('fx'),x=c.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let bits=[];
+function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
+function burst(){if(calm)return;const bx=Math.random()*c.width,by=Math.random()*c.height*.5,col=['#f6c667','#e8678a','#9fd8ff','#fff6ec'][Math.random()*4|0];
+for(let i=0;i<50;i++){const a=i/50*6.283,s=1+Math.random()*3;bits.push({x:bx,y:by,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:80,col})}}
+(function tick(){x.clearRect(0,0,c.width,c.height);bits=bits.filter(b=>b.l-->0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.04;x.globalAlpha=b.l/80;x.fillStyle=b.col;x.fillRect(b.x,b.y,3,3)}requestAnimationFrame(tick)})();
+document.getElementById('env').onclick=()=>{
+const envelope=document.getElementById('env');
+envelope.disabled=true;envelope.classList.add('opening');
+setTimeout(()=>{
+document.getElementById('start').style.display='none';
+const l=document.getElementById('letter');l.style.display='block';scrollTo(0,0);burst();
+const ps=[...l.querySelectorAll('p')];
+const io=new IntersectionObserver(es=>{let d=0;es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);setTimeout(()=>{e.target.classList.add('on');if(e.target===ps[ps.length-1])for(let i=0;i<6;i++)setTimeout(burst,i*500)},calm?0:d);d+=1400})});
+ps.forEach(p=>io.observe(p));
+},calm?0:500);
+};
+</script>
+</body>
+</html>
