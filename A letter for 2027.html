@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for 2027</title>
+<meta name="claude:search" content="An animated New Year 2027 letter. Tap a steaming cup of chai to open a personal note that appears as you scroll, on a night sky background.">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--night:#171026;--paper:#fff8f1;--ink:#3b2340;--rose:#e4587d;--gold:#f4bf5a}
+*{box-sizing:inherit}
+html{min-height:100%;background:var(--night);scroll-behavior:smooth}
+body{position:relative;isolation:isolate;min-height:100vh;margin:0;background:radial-gradient(ellipse at 50% 105%,#52304e 0,transparent 55%),linear-gradient(160deg,#171026,#24163a 55%,#33203d);color:var(--paper);font:400 1.15rem/1.75 Kalam,cursive;overflow-x:hidden}
+body:before,body:after{position:fixed;inset:0;z-index:-1;content:"";pointer-events:none}
+body:before{background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(2px 2px at 76% 34%,#f4bf5a 99%,transparent),radial-gradient(1px 1px at 45% 72%,#fff 99%,transparent),radial-gradient(1px 1px at 91% 83%,#fff 99%,transparent),radial-gradient(2px 2px at 25% 52%,#fff 99%,transparent);background-size:230px 210px;opacity:.65;animation:twinkle 5s ease-in-out infinite alternate}
+body:after{inset:auto -20% -34vw;width:140vw;height:65vw;border-radius:50%;background:#c94778;filter:blur(100px);opacity:.12;animation:glow 8s ease-in-out infinite alternate}
+#cover{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;animation:arrive 1s both}
+#cover:before{content:"";position:absolute;inset:12% 10%;border:1px solid #fff2;border-radius:50%;box-shadow:0 0 100px #e4587d1a;pointer-events:none}
+.eyebrow{margin:0 0 12px;color:#f4bf5acc;font-size:.95rem;letter-spacing:.2em;text-transform:uppercase}
+h1{position:relative;font-size:clamp(2.5rem,10vw,4.7rem);line-height:1.12;margin:0 0 40px;color:var(--gold);text-shadow:0 0 30px #f4bf5a40;animation:title-glow 3s ease-in-out infinite alternate}
+button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:16px 22px;border-radius:24px;transition:transform .25s ease,background .25s ease}
+button:hover{transform:translateY(-5px);background:#fff1}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.cup{position:relative;display:block;width:120px;height:90px;margin:0 auto 28px;background:linear-gradient(145deg,#f37d97,var(--rose));border-radius:8px 8px 60px 60px;box-shadow:inset -12px -10px 0 #a92c5526,0 12px 35px #e4587d40;animation:cup-float 2.8s ease-in-out infinite}
+.cup:before{content:"";position:absolute;top:-7px;left:-4px;width:128px;height:15px;border-radius:50%;background:#ffe5d9;box-shadow:inset 0 -4px 0 #e7b9b1}
+.cup:after{content:"";position:absolute;right:-30px;top:14px;width:24px;height:34px;border:9px solid var(--rose);border-left:0;border-radius:0 30px 30px 0}
+.cup i{position:absolute;bottom:100px;width:6px;height:34px;border-radius:6px;background:var(--paper);filter:blur(3px);opacity:0;animation:steam 2.6s infinite}
+.cup i:nth-child(1){left:32px}.cup i:nth-child(2){left:57px;animation-delay:.8s}.cup i:nth-child(3){left:82px;animation-delay:1.6s}
+.prompt{display:block;color:#fffbd0;font-size:1rem}
+#music{display:none;width:min(360px,calc(100% - 40px));margin:0 auto 24px;padding:12px 16px;border:1px solid #f4bf5a55;border-radius:18px;background:#fff1;backdrop-filter:blur(12px)}
+.open #music{display:flex;align-items:center;gap:12px;animation:arrive .7s both}
+.music-label{flex:1;font-size:.9rem;text-align:left}
+.music-bars{display:flex;align-items:center;gap:3px;height:20px}
+.music-bars i{width:3px;height:5px;border-radius:3px;background:var(--gold)}
+.playing .music-bars i{animation:equalize .65s ease-in-out infinite alternate}
+.playing .music-bars i:nth-child(2){animation-delay:.2s}.playing .music-bars i:nth-child(3){animation-delay:.4s}.playing .music-bars i:nth-child(4){animation-delay:.1s}
+progress{width:76px;height:5px;accent-color:var(--gold)}
+article{display:none;position:relative;max-width:680px;margin:0 auto 56px;padding:clamp(28px,6vw,52px);background:linear-gradient(145deg,#fffaf5,var(--paper));color:var(--ink);border:1px solid #fff;border-radius:8px 8px 38px 8px;box-shadow:0 25px 90px #08051080}
+.open article{display:block;animation:letter-open 1s cubic-bezier(.2,.8,.2,1) both}.open #cover{display:none}
+article:before{content:"";position:absolute;inset:12px;border:1px solid #e4587d30;border-radius:4px 4px 30px 4px;pointer-events:none}
+article p{position:relative;margin:0 0 1.4em;opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+article p.in{opacity:1;transform:none}
+.wish{font-size:1.35rem;color:#a92c55;font-weight:700}
+.sign{text-align:right;margin:0}
+.bit{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;color:var(--rose);z-index:5}
+@keyframes steam{40%{opacity:.7}100%{transform:translateY(-34px);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+@keyframes cup-float{50%{transform:translateY(-9px) rotate(-2deg)}}
+@keyframes twinkle{to{opacity:.3;transform:translateY(-8px)}}
+@keyframes glow{to{transform:translate(5%, -8%) scale(1.1);opacity:.2}}
+@keyframes title-glow{to{text-shadow:0 0 42px #f4bf5a80}}
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes letter-open{from{opacity:0;transform:translateY(35px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes equalize{to{height:19px}}
+@media(max-width:480px){body{font-size:1.08rem}article{margin:0 12px 32px}.cup{transform:scale(.92)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.bit{display:none}}
+</style>
+</head>
+<body>
+<section id="cover">
+<p class="eyebrow">A little warmth for the new year</p>
+<h1>Nashra jii,<br>2027 aa gaya</h1>
+<button id="go" type="button" aria-label="Pick up the chai and open your letter"><span class="cup"><i></i><i></i><i></i></span><span class="prompt">Chah da cup chuk ke kholo</span></button>
+</section>
+<section id="music" aria-live="polite">
+<span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="music-label" id="music-label">Starting your song...</span>
+<progress id="song-progress" max="1" value="0" aria-label="Song progress"></progress>
+</section>
+<audio id="song" preload="auto" src="Oh Sahib – Zain Zohaib Slowed + Reverb Heart Touching Sufi Song.mp3"></audio>
+<article>
+<p>Chlo ji vehla aagya naya saal ka ek bar phirrr.. kyu? Nashra jii<br>Well i mean pehle se plan tha mera ke ehh ewei wish nhi krunga, you're a special person and you deserve all the special "princess treatment" that can come your way.<br>upr se apke periods bhi abhi aaye toh extra care bnti hai &lt;33 and I'll say what I always said, the timing is impeccible as you enter another new chapter of your life in full pureness in the form of 2027.</p>
+<p>My prayers, chahate aur khyal for you will always be your happiness, that includes your mom...more than one else. Mn chahta hu yeh bss dastak dene wala saal apke naseeb mn dheer saari khushi laye, chahe financially aasani laye, chahe rishto mn bargat laye💘.</p>
+<p>As you said yesterday, even i never imagined ke pichle saal jo ap uss GC mn mile the, ab tak sath hoge, pr upr wale ne likha hai toh heinnn, I promise to be there for you even when you think you don't require me, I promise to stay especially during the days when you choose distance or how tough it gets.</p>
+<p>I wish to see you khikhikhi and smile, and i pray all those reasons comes your way jo apke chehre ki muskan bekarar rakhe💗. I pray for you silently over times when you dont even know.</p>
+<p class="wish">I genuinely wish life becomes a little kinder to you,<br>your worries turn into peace,<br>your efforts into success,<br>and your dreams into reality.</p>
+<p>May this year bring you countless reasons to smile, beautiful memories to cherish, and strength for every difficult day.<br>Whatever the past year has been, I hope the coming one treats you gently and gives you everything your heart has been silently wishing for. Wishing you a year full of happiness, good health, love and endless blessings for you and your mom.<br>I'll be there to make sure 2027 is good to you whenever you choose to come to me💗<br>on that note, cheers on chah ta cup to the coming year.</p>
+<p class="wish">Happy and Prosperous New Year To You Nashra / nishra / sidra/ sara / sitara / best person💘</p>
+<p class="sign">Regards,<br>Sahib</p>
+</article>
+<script>
+var song=document.getElementById('song');
+var musicLabel=document.getElementById('music-label');
+var songProgress=document.getElementById('song-progress');
+var started=false;
+document.getElementById('go').addEventListener('click',function(){
+  if(started)return;
+  started=true;
+  document.body.classList.add('open');
+  window.scrollTo(0,0);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})});
+    document.querySelectorAll('article p').forEach(function(p){io.observe(p)});
+  }else{
+    document.querySelectorAll('article p').forEach(function(p){p.classList.add('in')});
+  }
+  for(var i=0;i<36;i++){var s=document.createElement('span');s.className='bit';s.textContent=i%3?'♥':'✦';
+    s.style.cssText='left:'+Math.random()*96+'vw;font-size:'+(14+Math.random()*18)+'px;animation-duration:'+(3+Math.random()*3)+'s;animation-delay:'+Math.random()*1.5+'s'+(i%3?'':';color:#f4bf5a');
+    s.onanimationend=function(){this.remove()};document.body.appendChild(s)}
+  song.play().catch(function(){
+      musicLabel.textContent='Tap here to try playing the song again';
+  });
+});
+song.addEventListener('playing',function(){document.body.classList.add('playing');musicLabel.textContent='Now playing · Oh Sahib'});
+song.addEventListener('timeupdate',function(){if(song.duration) songProgress.value=song.currentTime/song.duration});
+song.addEventListener('ended',function(){document.body.classList.remove('playing');musicLabel.textContent='Thank you for listening';songProgress.value=1});
+song.addEventListener('error',function(){musicLabel.textContent='Song unavailable · keep the MP3 beside this page'});
+document.getElementById('music').addEventListener('click',function(){
+    if(song.paused&&song.error===null){
+      song.play().catch(function(){musicLabel.textContent='Song could not start · tap to retry'});
+    }
+});
+</script>
+</body>
+</html>
